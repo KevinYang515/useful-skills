@@ -114,7 +114,33 @@ All numbers below use local data (`E:\stock\data\us_daily\`), cleanly truncated 
 
 ---
 
-## 7. Independent Codex Audit Caveats (Always Keep in Mind)
+## 7. Short-Horizon Gap Breakouts (1d–10d), `#12` Group Filtering & Taiwan `L2` US Port Audit
+
+### A. Short-Horizon Forward Excess vs SPY After Tight-Box Breakout (8,821 Events, 2015–2026, -20bps)
+| Breakout Day Open Gap | Share | T+1 Open -> 1d Intraday | T+1 Open -> 3d | T+1 Open -> 5d (Win%) | T+1 Open -> 10d (Win%) | T+1 Open -> 3M |
+|---|---:|---:|---:|---:|---:|---:|
+| Mild Gap (`<= +2%`) | 83.3% | **-0.33%** (41.9%) | -0.29% | -0.18% (45.7%) | -0.11% (47.2%) | +2.76% |
+| Mid Gap (`+2% ~ +5%`) | 11.7% | -0.15% (47.2%) | +0.04% | -0.19% (48.1%) | +0.06% (46.3%) | +5.89% |
+| **Large Gap (`> +5%`)** | 5.0% | **+0.22%** (50.5%) | **+0.57%** | **+0.58%** (53.9%) | **+1.43%** (54.3%) | **+6.44%** |
+| **Earnings Gap (`> +10%`)** | 2.0% | **+0.80%** (57.6%) | **+1.15%** | **+1.00%** (55.9%) | **+1.92%** (53.7%) | **+9.72%** |
+
+### B. Does Pure US `#12` (and Dual Engine) Need Group Filtering? (`>=$50M`, T+1 Close, 10bps)
+| Variant | IS (15–19) | 5Y (22–26) | 3Y (24–26) | 1Y (2026) | Full 12Y CAGR (Sharpe / MDD) |
+|---|---:|---:|---:|---:|---:|
+| Pure `#12` (No Group Filter) | +17.3% | +33.7% | +63.8% | +83.5% | +31.6% (1.01 / -41.1%) |
+| **Pure `#12` + Strict `Group>MA200 & >=50% >MA200` + Max 2** | **+23.9%** | **+36.9%** | **+68.8%** | +67.2% | **+35.8% (1.10 / -43.1%)** |
+| **Lone Wolves ONLY (`#12` with `Group < MA200`) ❌** | **-2.7%** | **-5.9%** | **-8.6%** | **-20.4%** | **-3.2% (-0.01 / -60.3%)** |
+| Dual Engine + `-12%` Stop (No Group Filter) | +18.9% | +17.4% | +30.0% | +10.0% | +21.9% (1.05 / -28.0%) |
+| **Dual Engine + `-12%` Stop + Exclude `<MA200` Groups + Max 2 ⭐** | **+20.2%** | **+19.0%** | **+33.3%** | +7.0% | **+23.4% (1.13 / -26.0%)** |
+
+### C. Taiwan `L2` (`NH20 + VP60 + MA180 + Max-Vol-Bar Low`) Ported to US Equities (10bps One-Way)
+- **Direct US Port (`L2`, 10 slots, 30-sim Random Median)**: T+0 close `+5.7%` CAGR (`-45.4%` MDD); T+1 open `+6.6%` (`-51.5%` MDD); non-site S&P500 only `+2.8%`; event win rate `30%–31%`, avg hold `16d`, trimmed mean (ex top 1%) `-0.25%`.
+- **Best US-Tuned `L2` (`Strong Group + #12 Rank + MA50 Exit`, 15 slots)**: OOS `+18.7%`, 5Y `+20.5%`, 3Y `+38.0%`, Full `+13.1%–+13.6%` (IS only `+5.6%–+8.2%`, still loses to native US Dual Engine).
+- **Injecting Taiwan DNA (`>VAH60`, `MA180 up`, `NH20`) Into Native US `#12` / Dual Engine**: Hurts every variant (`#12` `+31.6% -> +17.2%`; Dual Engine `+21.9% -> +16.2%`). Keep Taiwan `L2` for Taiwan equities only.
+
+---
+
+## 8. Independent Codex Audit Caveats (Always Keep in Mind)
 
 1. **Survivorship Bias**: Both 676-stock and 56-ETF pools contain 0 delisted/liquidated tickers over 2015–2026; discount stock CAGR expectations accordingly.
 2. **Concentration Risk**: `#12` gained `+151.8%` in 2026 H1 (10/15 holdings in Memory/Optics/Test/RF at peak) and gave back `-25.7%` in H2; excluding those 4 groups drops 2026 YTD from `+87.2%` to `+9.0%`.

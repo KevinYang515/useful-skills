@@ -14,18 +14,21 @@ description: >-
 
 Empirical rules distilled from 12-year backtests (2015–2026) on the user's local US dataset (`E:\stock\data\us_daily\`) and independent adversarial verification. Detailed backtest tables live in [references/evidence-and-backtests.md](./references/evidence-and-backtests.md).
 
-## 0. Mandatory Communication & Data Hygiene Rules
+## 0. Mandatory Communication, Investor Profile & Data Hygiene Rules
 
-1. **Plain Traditional Chinese (白話優先)**: Explain all findings to the user in plain, everyday Traditional Chinese. Avoid raw quant jargon (`Sharpe`, `IR`, `MDD`, `CAGR`, `OOS`, `T+1`) without immediate plain-language translation (e.g., 風險報酬比、過去半年穩贏大盤、最慘從高點跌多少、平均每年報酬、隔天收盤買進).
-2. **Market Reaction First, Research Reports Second**: Never label a Wall Street Top Pick (from `tencent-ima` or sell-side reports) as "market buying it" until checking its exact price position (`1M`, `3M`, `6M`, `% vs MA50`, `% vs MA200`, `% off 52wH`, 20d avg dollar volume).
-3. **Python Environment & Data Cutoff**:
-   - Always run pandas/parquet quant scripts with `E:\stock\venv_us\Scripts\python.exe`.
+1. **Investor Profile — 100% Pure Individual US Stocks (純做美股個股)**:
+   - The user does **NOT** allocate to broad-market index ETFs (`SPY`/`QQQ`) or sector ETFs — focus recommendations strictly on **individual US stocks**. Keep `SPY`/`QQQ` and the 56-ETF pool strictly as **bias-free analytical benchmarks** to reality-check survivorship bias, NOT as portfolio allocation advice.
+   - Because there is no broad-index core, drawdown protection MUST come from **stock-level controls**: 50/50 Dual Engine (`#12` Leaders + `Pullback E`), **max 2 stocks per group**, **individual `-12%` trailing stop** (auto-raises cash in bear markets), and **smaller sizing (`1/2–2/3x`) + `-15%` stop on high-vol (`60d vol >= 60%`) stocks**.
+2. **Plain Traditional Chinese (白話優先)**: Explain all findings to the user in plain, everyday Traditional Chinese. Avoid raw quant jargon (`Sharpe`, `IR`, `MDD`, `CAGR`, `OOS`, `T+1`) without immediate plain-language translation (e.g., 風險報酬比、過去半年穩贏大盤、最慘從高點跌多少、平均每年報酬、隔天收盤買進).
+3. **Market Reaction First, Research Reports Second**: Never label a Wall Street Top Pick (from `tencent-ima` or sell-side reports) as "market buying it" until checking its exact price position (`1M`, `3M`, `6M`, `% vs MA50`, `% vs MA200`, `% off 52wH`, 20d avg dollar volume).
+4. **Python Environment & Data Cutoff**:
+   - Always run pandas/parquet quant scripts with `E:\stock\venv_us\Scripts\python.exe` (or `E:\stock\venv\Scripts\python.exe` when `numba` is needed).
    - Always check the last row of `SPY` volume in `E:\stock\data\us_daily\` before backtesting — drop any incomplete intraday bar (e.g., `2026-12-28` had only ~10M SPY volume vs normal).
    - `E:\stock\us_rotation_site\groups.yaml` stores group members under `stocks: {ticker: name}` (not `tickers`).
-4. **Anti-Bias Backtest Discipline**:
+5. **Anti-Bias Backtest Discipline**:
    - Use **T+1 close (or T+1 open)** execution (never T+0 close fill on T+0 close signal).
    - Apply **volume-tiered slippage** (`<$5M: 0.8%`, `$5–20M: 0.4%`, `$20–50M: 0.2%`, `$50–200M: 0.1%`, `>$200M: 0.05%` one-way) in addition to fixed-cost checks.
-   - Always report **1Y / 3Y / 5Y / Full** horizons side-by-side AND explicitly remind the user that the 676-stock pool carries **survivorship bias** (compare against the cleaner 56-ETF pool `etf_adj_close.parquet`, noting ETFs also have mild survivorship/theme selection bias).
+   - Always report **1Y / 3Y / 5Y / Full** horizons side-by-side AND explicitly remind the user that the 676-stock pool carries **survivorship bias**.
 
 ---
 
@@ -44,7 +47,12 @@ Empirical rules distilled from 12-year backtests (2015–2026) on the user's loc
 - **For Individual Stocks (中期動能 + 健康拉回雙引擎)**:
   - **Engine A — 強勢主角 (`#12`)**: `Close > MA200`, ranked by `Rank(3M return) + Rank(120d Active IR vs SPY)`. Pure 1M is too noisy; pure 12M adapts too slowly on regime turns.
   - **Engine B — 強勢健康拉回 (`Pullback E`)**: `Close > MA200`, `6M return > +15%`, `1M return in [-12%, 0%]`, ranked by `120d Active IR`. Treat this as a **volatility-smoothing & anti-knife filter** (~53%–56% monthly beat-SPY rate), NOT a 90% magic bullet.
-  - **Group Health Check**: Prefer stocks whose own group equal-weight index is also `> MA200` (or at least `> MA50`), and cap single-group exposure (max 2 stocks per group) to prevent concentration blowups (like 2026 H1/H2 semiconductor/optics whiplash).
+  - **Group Health Check (MANDATORY on `#12` Too!)**:
+    - Buying `#12` leaders whose **own group is `< MA200` (lone wolves like `AVGO`/`LSCC`/`MOD`) LOSES MONEY over 12 years (`-3.2%` CAGR, `-60.3%` MDD, `-20.4%` in 2026)!**
+    - Filtering out `< MA200` groups (allowing non-grouped S&P stocks) + **capping max 2 stocks per group** boosts Dual-Engine + `-12%` Trailing Stop to the **highest risk-adjusted performance overall (`+23.4%` CAGR, Sharpe `1.13`, MDD `-26.0%`)**; strict `Group > MA200 & >=50% peers > MA200 + max 2` boosts pure `#12` from `+31.6%` to **`+35.8%` CAGR (Sharpe `1.10`)**.
+- **Do NOT Port Taiwan `L2` (`NH20 + VP60 + MA180 + Max-Vol-Bar Low Exit`) Into US Equities**:
+  - Direct port fails badly (`+5.7%–+6.6%` CAGR, `-51.5%` MDD, 30% win rate, 16d avg hold) because US algos routinely sweep breakout-bar lows (no 10% limit-up lock).
+  - Injecting Taiwan's `> VAH60`, `MA180 rising`, or `recent NH20` filters into the US `#12` Dual Engine **hurts every single metric** (`+31.6% -> +17.2%`, Dual Engine `+21.9% -> +16.2%`). Keep Taiwan `L2` strictly for Taiwan equities; in US stocks, use pure US rules.
 - **For Sector/Theme ETFs (要看長或看 1M，別疊太多均線)**:
   - **Steady Core ETF Rule**: `12M-1w return + 120d Active IR` with `Close > MA200` (`+15.8%` CAGR, `-37.0%` MDD; with `-12%` trailing stop: `+15.2%` CAGR, `-31.6%` MDD beating SPY `-33.7%`).
   - **Fast Rotation ETF Rule**: `1M (20d) strongest` with `Close > MA200`, 20d rebalance (`+17.9%` 12Y CAGR, `+45.0%` 3Y, `+28.6%` 2026 — great for catching fresh leadership turns, though higher drawdown `-45.0%`).
@@ -81,9 +89,14 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
    - For high-liquidity stocks (`>= $50M/day`) above MA200 that just surged **`1M >= +20% / +30%`**:
      - **MANDATORY Group Backing Filter**: Only take these setups when the stock's **group index is `> MA200` AND `>= 50%` of group members are `> MA200`** (even better: group `1M > +10%`). With strong group backing (`N=315–391`), next-1W (`+1.0%–1.2%`), next-1M (`+3.5%–3.8%`), and next-3M (`+8.3%–8.9%`, **60% beat-SPY**) are all strongly positive. **Lone-wolf breakouts** (group `< MA200`) LOSE `-6.95%` vs SPY over 3M (32% win rate) with **2x crash rate (`36%–44%`)**!
      - **Wait for Pause Instead of Chasing `1W > +6% / +8%`**: Waiting up to 10 trading days for `1W` to pause into `[-5%, +2%]` while holding `> MA20` succeeds **80%–83% of the time** at a cheaper average entry (`-0.7%`), boosts 1M excess (`+2.14% -> +3.23%`), cuts intraday `>15%` trap risk (`30.4% -> 25.0%`), and dodges **~9% immediate breakdowns** that would otherwise lose `-10.4%` (`-23.8%` max trap) — while missing only ~10% runaways.
-     - **Two-Stage Entry (Consolidation + Volume Breakout)**:
-       - *Stage 1 (Half size in tight consolidation)*: Buy half when `1W in [-5%, +2%]` holding `> MA20` (captures lowest cost and highest 3M excess `+4.47%`, 52.8% win).
-       - *Stage 2 (Add second half on volume breakout)*: Add the remaining half when price breaks out to a fresh 10-day high after tight 10-day consolidation (`<= 12%` range) on volume `>= 1.2x` 20d avg (fastest 2W takeoff `+0.73%` and lowest intraday `>15%` trap rate of any entry at **`10.6%`**). Abort Stage 2 if price breaks `< MA20`.
+     - **Two-Stage Entry (Consolidation + Volume Breakout) & Gap / Intraday Execution Timing**:
+       - *Stage 1 (Half size in tight consolidation)*: Buy half when `1W in [-5%, +2%]` holding `> MA20` (captures overnight gap drift `+2.26%` and highest 3M excess `+4.47%`, 52.8% win). Best window: **10:00–10:30 ET** or **15:30–15:50 ET** via limit order.
+       - *Stage 2 (Add second half on breakout — split by gap size!)*:
+         - **Mild Breakout (`open gap <= +2%`, 83.3% of cases)**: Next 1–5d often pulls back (`-0.21%` to `-0.33%` excess, ~30% fade next day). Do NOT chase next-day open; buy **T0 late session (15:30–15:50 ET)** once volume `>= 1.2x` confirms breakout, or wait for next-day 10:00–10:30 ET dip.
+         - **Large / Earnings Gap Breakout (`open gap > +5%` / `> +10%`, 5% / 2% of cases)**: Positive PEAD drift starts **immediately** across 1d (`+0.22%`/`+0.80%`), 3d (`+0.57%`/`+1.15%`), 5d (`+0.58%`/`+1.00%`), 10d (`+1.43%`/`+1.92%`), and 3M (`+6.4%`/`+9.7%`). Enter after the **first 30 minutes (10:00 ET)** once price holds the opening 30-min low (avoiding `09:30–09:45 ET` wide-spread chaos).
+       - **Taiwan Local Time Reference (DST Reminder — US exchange always opens 09:30 ET / closes 16:00 ET)**:
+         - *Summer Time (2nd Sun Mar – 1st Sun Nov)*: Open `21:30`, Avoid `21:30–21:45`, 30-min mark **`22:00`**, Late session **`03:30–03:50`**.
+         - *Winter Time (1st Sun Nov – 2nd Sun Mar, e.g. Dec)*: Open `22:30`, Avoid `22:30–22:45`, 30-min mark **`23:00`**, Late session **`04:30–04:50`**.
 4. **Overextension (`> +20%` above MA50)**: Strongest 3–6M leaders (`+7.1%` / `+11.7%` excess), **BUT** carry a **`19.5%–22.4%`** chance of a sharp `>10%–15%` shakeout. Never chase full size into simultaneous peer weakness + `> +20%` MA50 stretch + `1W > +8%`; wait for a 3–5 day pause or scale in (`1/3–1/2` size).
 
 ---
@@ -97,7 +110,7 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
 2. **Be Careful With Hard `SPY < MA200 -> 0% Equity` Switches**:
    - Going 0% equity on `SPY < MA200` lost `~5.5%/yr` in 2015–2026 due to V-bottom rebounds (2020, 2023, 2026).
    - If macro defense is desired, use **Half-Defensive (keep 30% equity)** AND **trend-filter safe havens** (only buy `TLT` or `GLD` if its own `60d return > 0`, otherwise hold Cash — avoiding the 2022 bond crash).
-3. **Portfolio Sizing Mindset**: Keep diversified broad-index exposure as the core; treat active momentum/rotation sleeves as a sized satellite with fixed rules (no mid-stream rule tweaking).
+3. **Pure-Stock Sizing Mindset**: Keep 8–12 stocks across 50% Offensive Leaders + 50% Healthy Pullbacks, **max 2 stocks per group**, fixed rules with no mid-stream tweaking, and let `-12%/-15%` stops naturally raise cash when trends break.
 
 ---
 
