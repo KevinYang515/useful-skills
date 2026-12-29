@@ -77,10 +77,13 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
    - Group definitions sometimes mix different risk profiles (e.g., merchant IPPs `TLN/VST/CEG/NRG` correlate `0.73–0.82`, while regulated `AEP/ETR` correlate `0.84–0.85` with `XLU` and only `0.17–0.28` with `TLN`).
    - Similarly, treat `U` (Unity — correlates `0.73` with `APP` & `0.69` with `MGNI`, traded as AI AdTech) and `RBLX` (Roblox — correlates only `0.39` with `U`, traded as entertainment/UGC platform) as **separate exposures**, not duplicates.
 2. **Peer 5-Day Low Warning**: If **`> 35%` of peers simultaneously hit 5-day lows** while the leader holds high, 3–6M trend stays intact (`+1.9%` / `+4.7%`), **BUT 1M forward excess turns negative (`-0.23%`) and 1M `>10%` pullback risk jumps from `13.2%` to `17.4%`**.
-3. **Short-Horizon Entry Timing ("1M Surge + 1W Pause" Rule — 單月暴噴＋近 1 週橫盤停頓)**:
-   - For high-liquidity stocks (`>= $50M/day`) above MA200 that just surged **`1M >= +30%`**:
-     - **DO NOT chase when `1W > +8%`** (still accelerating vertically): Next-1W excess turns **negative (`-0.23%`, 45.5% win rate)** and 1M `>10%` shakeout risk hits **`24.9%`** (1 in 4).
-     - **BUY / SCALE IN when `1W` pauses in `[-5%, +2%]`** (tight 5-day consolidation/flag after the surge): Next-1W flips positive (`+0.59%`), next-2W `+1.55%` (53.0% win), next-1M `+2.18%`, and next-3M **`+7.79%` with `57.3%` beat-SPY win rate**!
+3. **Short-Horizon Entry Timing ("1M Surge + 1W Pause" + Mandatory Group Backing)**:
+   - For high-liquidity stocks (`>= $50M/day`) above MA200 that just surged **`1M >= +20% / +30%`**:
+     - **MANDATORY Group Backing Filter**: Only take these setups when the stock's **group index is `> MA200` AND `>= 50%` of group members are `> MA200`** (even better: group `1M > +10%`). With strong group backing (`N=315–391`), next-1W (`+1.0%–1.2%`), next-1M (`+3.5%–3.8%`), and next-3M (`+8.3%–8.9%`, **60% beat-SPY**) are all strongly positive. **Lone-wolf breakouts** (group `< MA200`) LOSE `-6.95%` vs SPY over 3M (32% win rate) with **2x crash rate (`36%–44%`)**!
+     - **Wait for Pause Instead of Chasing `1W > +6% / +8%`**: Waiting up to 10 trading days for `1W` to pause into `[-5%, +2%]` while holding `> MA20` succeeds **80%–83% of the time** at a cheaper average entry (`-0.7%`), boosts 1M excess (`+2.14% -> +3.23%`), cuts intraday `>15%` trap risk (`30.4% -> 25.0%`), and dodges **~9% immediate breakdowns** that would otherwise lose `-10.4%` (`-23.8%` max trap) — while missing only ~10% runaways.
+     - **Two-Stage Entry (Consolidation + Volume Breakout)**:
+       - *Stage 1 (Half size in tight consolidation)*: Buy half when `1W in [-5%, +2%]` holding `> MA20` (captures lowest cost and highest 3M excess `+4.47%`, 52.8% win).
+       - *Stage 2 (Add second half on volume breakout)*: Add the remaining half when price breaks out to a fresh 10-day high after tight 10-day consolidation (`<= 12%` range) on volume `>= 1.2x` 20d avg (fastest 2W takeoff `+0.73%` and lowest intraday `>15%` trap rate of any entry at **`10.6%`**). Abort Stage 2 if price breaks `< MA20`.
 4. **Overextension (`> +20%` above MA50)**: Strongest 3–6M leaders (`+7.1%` / `+11.7%` excess), **BUT** carry a **`19.5%–22.4%`** chance of a sharp `>10%–15%` shakeout. Never chase full size into simultaneous peer weakness + `> +20%` MA50 stretch + `1W > +8%`; wait for a 3–5 day pause or scale in (`1/3–1/2` size).
 
 ---

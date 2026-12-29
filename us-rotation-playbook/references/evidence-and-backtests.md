@@ -88,6 +88,30 @@ All numbers below use local data (`E:\stock\data\us_daily\`), cleanly truncated 
 | **Surge `1M >= +30%` + Still Spiking (`1W > +8%`)** | 390 | **-0.23% (45.5%)** | +0.75% (49.0%) | +1.75% | +7.86% (50.9%) | **24.9%** |
 | **Surge `1M >= +30%` + 1W Tight Pause (`-5% ~ +2%`) ⭐** | 166 | **+0.59% (49.4%)** | **+1.55% (53.0%)** | **+2.18%** | **+7.79% (57.3%)** | 20.5% |
 
+### Group Backing Filter on `1M Surge + 1W Pause` (`>=$50M`, `>MA200`, Non-Overlapping `1M>=+20%`, N=580)
+| Group Backing | N | Next 1W Excess (Win%) | Next 1M Excess (Win%) | Next 3M Excess (Win%) | 3M Crash `<-15%` |
+|---|---:|---:|---:|---:|---:|
+| **Group Surging (`>MA200` & Group `1M>+10%`) ⭐** | 315 | **+1.21% (57.1%)** | **+3.82% (56.5%)** | **+8.87% (60.9%)** | **15.6%** |
+| Group Strong (`>MA200` & `>=50%` peers `>MA200`) | 391 | +1.04% (55.5%) | +3.55% (56.3%) | +8.33% (59.3%) | 16.3% |
+| Non-Group S&P Stock | 153 | -0.47% (46.4%) | -0.42% (45.8%) | +1.83% (47.9%) | 9.9% |
+| **Lone Wolf (Group `<MA200`) ❌** | 22 | **-1.15% (36.4%)** | **-0.40%** | **-6.95% (31.8%)** | **36.4%** *(44.4% at 1M>=30%)* |
+
+### Waiting for Pause vs Chasing (`1M>=+30%`, `1W>+8%`, Strong Group `>MA200`, N=1,390)
+- **Chase Immediately (T+1)**: 1M `+2.14%`, 3M `+8.11%`, 1M Avg Worst Trap `-9.8%`, 1M Trap `>10%`: `39.3%`, Intraday Trap `>15%`: `30.4%`.
+- **Wait <=10d for Pause (`1W in [-5%,+2%]` & `>MA20`)**:
+  - **80.3%** entered pause (avg `-0.7%` cheaper) → 1M **`+3.23%`**, 3M **`+8.48%`**, Intraday Trap `>15%` drops to **`25.0%`**.
+  - **9.2%** broke `<MA20` first → dodged crashes averaging `-10.4%` in 1M (`-23.8%` worst trap).
+  - **10.5%** ran away without pausing (missed).
+
+### Buying Consolidation vs Buying Breakout (`>=$50M`, `>MA200`, `>MA50`, Strong Group, Strong Trend)
+| Entry Style (T+1 Close, -20bps) | N | Next 2W Excess | Next 1M Excess | Next 3M Excess (Win%) | 1M Avg Trap | Intraday Trap `>15%` |
+|---|---:|---:|---:|---:|---:|---:|
+| Consolidation (`1W -5~+2%`, `>MA20`) | 2,669 | +0.46% | +0.99% | **+4.47% (52.8%)** | -6.2% | 14.7% |
+| Tight Consolidation (`+ 10d range <=12%`) | 2,101 | +0.23% | +0.87% | +3.15% (51.6%) | -5.6% | 11.7% |
+| **Tight Consol -> Vol Breakout (`>=1.2x`, 10d Hi) ⭐** | 479 | **+0.73% (51.1%)** | **+0.98%** | +3.21% (50.7%) | **-5.2%** | **10.6%** |
+| Raw 20d High Breakout (no consol filter) | 2,722 | +0.65% | +1.39% | +4.44% (51.3%) | -6.8% | 16.6% |
+| Chasing Breakout (`1W > +8%`) ❌ | 1,098 | +0.85% | +1.99% | +5.39% (50.1%) | -8.5% | **24.7%** |
+
 ---
 
 ## 7. Independent Codex Audit Caveats (Always Keep in Mind)
