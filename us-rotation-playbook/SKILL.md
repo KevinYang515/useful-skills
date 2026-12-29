@@ -44,15 +44,21 @@ Empirical rules distilled from 12-year backtests (2015–2026) on the user's loc
 ## 2. Core Selection Rules (個股 vs ETF 週期相反！)
 
 - **Moving Averages Alone Fail**: Simply buying `Close > MA20 > MA50 > MA200` underperforms SPY on both ETFs (`+4.9%`) and stocks (`+12.4%`). Moving averages are a **safety helmet** (avoid broken downtrends), NOT a return engine.
-- **For Individual Stocks (中期動能 + 健康拉回雙引擎)**:
-  - **Engine A — 強勢主角 (`#12`)**: `Close > MA200`, ranked by `Rank(3M return) + Rank(120d Active IR vs SPY)`. Pure 1M is too noisy; pure 12M adapts too slowly on regime turns.
-  - **Engine B — 強勢健康拉回 (`Pullback E`)**: `Close > MA200`, `6M return > +15%`, `1M return in [-12%, 0%]`, ranked by `120d Active IR`. Treat this as a **volatility-smoothing & anti-knife filter** (~53%–56% monthly beat-SPY rate), NOT a 90% magic bullet.
-  - **Group Health Check (MANDATORY on `#12` Too!)**:
-    - Buying `#12` leaders whose **own group is `< MA200` (lone wolves like `AVGO`/`LSCC`/`MOD`) LOSES MONEY over 12 years (`-3.2%` CAGR, `-60.3%` MDD, `-20.4%` in 2026)!**
-    - Filtering out `< MA200` groups (allowing non-grouped S&P stocks) + **capping max 2 stocks per group** boosts Dual-Engine + `-12%` Trailing Stop to the **highest risk-adjusted performance overall (`+23.4%` CAGR, Sharpe `1.13`, MDD `-26.0%`)**; strict `Group > MA200 & >=50% peers > MA200 + max 2` boosts pure `#12` from `+31.6%` to **`+35.8%` CAGR (Sharpe `1.10`)**.
-- **Do NOT Port Taiwan `L2` (`NH20 + VP60 + MA180 + Max-Vol-Bar Low Exit`) Into US Equities**:
-  - Direct port fails badly (`+5.7%–+6.6%` CAGR, `-51.5%` MDD, 30% win rate, 16d avg hold) because US algos routinely sweep breakout-bar lows (no 10% limit-up lock).
-  - Injecting Taiwan's `> VAH60`, `MA180 rising`, or `recent NH20` filters into the US `#12` Dual Engine **hurts every single metric** (`+31.6% -> +17.2%`, Dual Engine `+21.9% -> +16.2%`). Keep Taiwan `L2` strictly for Taiwan equities; in US stocks, use pure US rules.
+- **For Individual Stocks (三模型驗證升級版：中期動能 + 資金湧入加速 + 量縮健康拉回)**:
+  - **Engine A — 強勢主角 (`#12` 升級版 `GC3`)**: `Close > MA200`, ranked by **`Rank(3M_sk1w) + Rank(120d Active IR) + 0.5*Rank(DV20/DV120)`** (skip last 1W to avoid 1-week reversal + add 20d/120d dollar-volume inflow acceleration). Verified across 10 rebalance phases & Codex next-day-open stop audit (`+26.5%–27.0%` stopped vs old `#12` `+23.2%–23.7%`, 80%–100% phase win; no-stop `+40.2%` vs `+34.9%`). *Audit Discipline*: Freeze parameters and track alongside original `B0` in 2027 true OOS; apply a conservative 40%–50% real-world haircut (~15%–19%/yr planning expectation).
+  - **Satellite Vanguard — 新題材先鋒 (`P4`, 不看 6M)**: `Close > MA200` + **strict strong group (`grp > MA200 & >=50% > MA200`)**, ranked by **`Rank(2M_sk1w) + Rank(60d Active IR) + 0.5*Rank(DV20/DV120)`**. Catches fresh 1–2M themes 2–3 months earlier (`+22.4%` 10-phase median, 3Y `+41.3%`), **strictly as a 20%–30% satellite sleeve** (2022 bear `-25.5%`, too volatile for 100% core).
+  - **Engine B — 強勢健康拉回 (`Pullback E1` 量縮升級版)**: `Close > MA200`, `6M > +15%`, `1M in [-12%, 0%]`, ranked by **`Rank(120d Active IR) + 0.5*Rank(-Vol5/Vol20)`** (adds 5-day volume dry-up preference; boosts 10-phase median from `+16.2% / Sh 0.80` to **`+17.7% / Sh 0.87`**). Combining `50% Core + 50% Pullback E1` delivers the highest 10-phase risk-adjusted score (**Sharpe `1.07`**, MDD `-30.9%`, 2026 H2 `-16.1%`).
+  - **Group Health Check & FULL Multi-Group Cap (MANDATORY)**:
+    - Buying `#12` leaders whose **own group is `< MA200` (lone wolves) LOSES MONEY over 12 years (`-3.2%` CAGR, `-60.3%` MDD, `-20.4%` in 2026)!**
+    - **Full Overlap Cap**: Count **ALL** groups a multi-group stock belongs to (not just its first group!) when enforcing `max 2 stocks per group` — fixes 110/1,507 hidden concentration breaches caught by Codex.
+- **Breakout Confirmation ("突破價格高點 vs 突破大量區")**:
+  - **Pure Volume Zone (`VOLZONE 2x/3x` / `VP60`) beats pure Price High (`NH20`)** over 20–60d (`+0.45%–0.71%` vs `+0.21%`).
+  - **Classic Fakeout to Avoid**: Breaking `NH20` while still trapped **below `VP60`** loses `-0.35%` over 10d (44.7% win).
+  - **True Breakout Formula**: `> MA200` + **`NH20 + VP60/VOLZONE 2x` double confirmation** + **day volume `>= 1.5x`** + **strong group (`>=50% >MA200`)** + **strong close (`CLV >= 0.75`, no long upper wick)** → `+1.12%` 20d / `+2.94%` 60d (`t=+4.6`). Do NOT use ordinary volume-zone breakouts on stocks still below/near MA200 (negative 60d excess).
+- **Verified Rejections — Do NOT Port These Into US Stock Selection**:
+  - **Taiwan `L2` (`NH20 + VP60 + MA180 + Max-Vol-Bar Low Exit`)**: Fails on US stocks (`+5.7%–6.6%` CAGR, 30% win) due to US algo stop-sweeps.
+  - **VCP Volatility Contraction**, **MA60 Consolidation Breakout**, **Standalone Pocket Pivot**, and **RS-New-High Before Price-New-High**: All negative or zero excess in US 12-year tests (and VCP fails 10-phase check).
+  - **Adding `Near 52W High`, `FIP Smoothness`, or `Anti-Lottery` to `#12` Ranking**: Unlike Taiwan (`dist_high_250d`), forcing near-52W-high or low-vol smoothness into US `#12` kicks out high-energy leaders and slashes CAGR (`+24% -> +7%–16%`). "Pretty/tight charts near highs" actually underperform in US equities (`t=-3.6 to -7.4`).
 - **For Sector/Theme ETFs (要看長或看 1M，別疊太多均線)**:
   - **Steady Core ETF Rule**: `12M-1w return + 120d Active IR` with `Close > MA200` (`+15.8%` CAGR, `-37.0%` MDD; with `-12%` trailing stop: `+15.2%` CAGR, `-31.6%` MDD beating SPY `-33.7%`).
   - **Fast Rotation ETF Rule**: `1M (20d) strongest` with `Close > MA200`, 20d rebalance (`+17.9%` 12Y CAGR, `+45.0%` 3Y, `+28.6%` 2026 — great for catching fresh leadership turns, though higher drawdown `-45.0%`).
@@ -97,7 +103,15 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
        - **Taiwan Local Time Reference (DST Reminder — US exchange always opens 09:30 ET / closes 16:00 ET)**:
          - *Summer Time (2nd Sun Mar – 1st Sun Nov)*: Open `21:30`, Avoid `21:30–21:45`, 30-min mark **`22:00`**, Late session **`03:30–03:50`**.
          - *Winter Time (1st Sun Nov – 2nd Sun Mar, e.g. Dec)*: Open `22:30`, Avoid `22:30–22:45`, 30-min mark **`23:00`**, Late session **`04:30–04:50`**.
-4. **Overextension (`> +20%` above MA50)**: Strongest 3–6M leaders (`+7.1%` / `+11.7%` excess), **BUT** carry a **`19.5%–22.4%`** chance of a sharp `>10%–15%` shakeout. Never chase full size into simultaneous peer weakness + `> +20%` MA50 stretch + `1W > +8%`; wait for a 3–5 day pause or scale in (`1/3–1/2` size).
+4. **Short-Horizon 3–10d Dip Buying & Group-First Rotation (短線 3/5/10 天密碼)**:
+   - **Group-First Works for 3–20d Swings**: Unlike individual stocks (which reverse over 1–5d), groups do NOT reverse; **Hot Group 5D Pullback** (`grp 1M > +10%, 5d in [-5%, -1%]`) beats SPY `+0.79%` (5d) / `+2.14%` (20d, 56% win). Inside Top-5 hot 20D groups, buy **1M-strong / 5D-paused stocks (`S_Pull`, 4.4x better than bottom-up)** or **5D laggards (`S_Lag_5D`)**, NOT the 5D top flyer.
+   - **Volume-Direction Divergence on Pullbacks**:
+     - **1–3d Ultra-Short Bounce**: **Panic High-Vol Flush (`vol >= 1.5x`)** rebounds fastest (`T0 close +0.65%` 3d / `+0.84%` 5d in strong groups); buy late session, NOT next-day gap-up.
+     - **20–60d Swing Wave**: **Volume Dry-Up Pullback (`vol < 0.75x`)** dominates (`+6.85%` 60d in strong groups, `t=+5.8`, significant in BOTH 2015–19 IS and 2020–26 OOS!).
+   - **`SPY 5d < 0` Golden Environment Filter**: Strong-trend dips (`MA20急殺` / `連三黑` / `爆量洗盤`) score **`+1.17%` (5d, 54.4% win)** when `SPY 5d < 0` (market-wide washout) vs only **`+0.22%` (49.2% win)** when `SPY 5d >= 0` (stock falling alone — check for earnings/guidance/dilution bad news first!). **NEVER average down** (Codex audit: `15%–16%` chance of dropping another `>=10%` within 5 days!).
+5. **Overextension (`> +20% / +35%` above MA50) & High-Vol Half-Sizing**:
+   - In 2026 H2 attribution, entries with **`d50 > +40%`** had a **`100%` stop-out rate**, and **`vol60 > 80%`** had an **`80.7%` stop-out rate**. Do NOT hard-ban `d50` (hurts bull-market multi-baggers), instead **cut position size in half (`5%` vs `10%`) whenever `vol60 >= 60%`** (keep `-15%` stop) — Codex verified this slashes `GC3` MaxDD from `-37.6%` to **`-27.4%`** (beating SPY `-33.7%`!).
+   - Also beware **`DV20/DV120` blow-off traps**: High dollar volume cannot distinguish accumulation from high-volume distribution tops or earnings spikes — never ignore stops (`LUNR` gapped `-46.2%` off peak on next-day open!).
 
 ---
 
