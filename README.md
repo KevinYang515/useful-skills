@@ -4,6 +4,7 @@
 
 ## 目前有的 skill
 
+- **[us-rotation-playbook](us-rotation-playbook/SKILL.md)**：美股個股與族群輪動實證操作手冊與選股／風控／回測稽核規則（含 2015–2026 完整 12 年回測數據附錄 [evidence-and-backtests.md](us-rotation-playbook/references/evidence-and-backtests.md)，涵蓋流動性門檻、個股 vs ETF 週期差異、年線下死貓跳避雷、剛站回年線力道判別、同業分化與「單月暴噴＋近 1 週橫盤停頓」切入法、`-12%` 移動停損風控）。可用。
 - **[threads-scraper](threads-scraper/SKILL.md)**：擷取 Threads 貼文的內容、留言、圖片影片，並對圖片做 OCR（辨識截圖/對帳單裡的文字）。可用。
 - **facebook-scraper**：同樣功能的 Facebook 版本，還在開發中，細節見 [facebook-scraper/NOTE.md](facebook-scraper/NOTE.md)。
 
