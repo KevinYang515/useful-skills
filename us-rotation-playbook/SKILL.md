@@ -142,7 +142,25 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
      - **Discipline**: **Freeze `GC3 + Chandelier 4.5×ATR20 + RankBuffer<=25 + HV Half-Size + VolTarget 20% Slots`** for true 2027 forward OOS via `ib_paper.py` (`DUP058909`, port `7497`); apply 40%–50% live-trading haircut to raw backtest CAGRs.
 3. **US Day-Trading Reality Check (`Open -> Close`, 775k stock-days)**:
    - Over 12 years, `SPY` gained `+187.1%` overnight vs only `+52.7%` intraday; chasing prior-day spikes + gap-up loses `-0.48%/trade` (42.7% win). Only **two** intraday setups show positive net edge after 10bps cost: (a) **Strong-trend 3-day selloff + gap-down open** (`1M>+10%, 3d<-5%, Gap<-1%`: `+0.43%/day`, 53.6% win), and (b) **Earnings gap `>= +10%` breakout** (`+0.27%/day`, 53.4% win). Swing trading remains vastly superior in effort-adjusted return.
-4. **Pure-Stock Sizing Mindset**: Always apply **High-Vol Half-Sizing (`vol60 >= 60% -> 5%` vs normal `10%`)** + **full multi-group overlap cap (`<= 2` across ALL groups)**; use `ib_paper.py` (`DUP058909`, port `7497`) for true 2027 forward OOS Paper Trading verification.
+4. **Pure-Stock Sizing Mindset**: Always apply **High-Vol Half-Sizing (`vol60 >= 60% -> 5%` vs normal `10%`)** + **Single-Stock Runaway Cap `15%` (`CAP15`, trim excess ONLY)** + **full multi-group overlap cap (`<= 2` across ALL groups)**; use `ib_paper.py` v2.3 (`--strategy f4 | dual_reb40 | dual_smooth`, `--offline-preview --nlv 230000`) for true 2027 forward OOS Paper Trading verification.
+5. **Loops 4–8 Institutional Research Verdict (`U003`–`U026`, >450 Variants in `E:\stock\research_registry\trials.csv`)**:
+   - **🏆 Reigning Single-Core (`OBSERVE`, `U004`)**: **`F4` (`GC3 + VT20 + CAP15 + Adj-Close Chandelier 4.5×ATR20 + HV Half + RB<=25`)** — 2× slip + `$0.005/sh`: `12Y +28.3% / Sh 1.18 / MDD -26.5% / Cal 1.00 / 2022 -3.3% / 26H1 +87.9% / 26H2 -7.3% / TO 470% / DSR(350) 89.6%`.
+   - **🏆🏆 Newly Passed Pure-Stock Dual-Core Champion (`PASS -> 2027 CANDIDATE`, `U017`)**: **`50% F4 + 50% Amihud_Reb40` (`dual_reb40`, fixed 50/50, 100% pure individual US stocks, zero ETFs)** — passed ALL 4 institutional gates:
+     - **2× slip + `$0.005/sh`**: **`12Y +27.4% / Sh 1.29 / MDD -22.3% / Cal 1.18 / TO 462% (lower than F4!) / IS 7/10, OOS 10/10`** (3× slip Sh `1.25` vs F4 `1.16`).
+     - **Ex-2020**: `2021–25 +26.9% / Sh 1.17 / MDD -22.3%` (`10/10` beat F4 `+23.4% / 0.96`).
+     - **Ex-Top-10 Universe Ban (2×)**: `+18.3% / Sh 0.96 / MDD -22.3%` (`10/10` beat F4 `+17.3% / 0.83`).
+     - **100× Random-Diversification Placebo (10 phases + AR1 turnover-matched)**: **`p = 0.0099`** (random 2nd sleeve degrades F4 to `1.04`); **`DSR(350) = 94.4%`**.
+     - **Why it works (`U022` Attribution)**: `F4` harvests `41–80d+` trends while `AmiReb40` harvests `21–40d` liquidity bursts (`38.6%` of profit), cutting portfolio vol `-2.9pp` (`23.4% -> 20.5%`) and beating F4 in `8/12` years. **Live execution tip**: 40d rebalance showed a `46pp` single-date phase spread in 2022 (`mean -2.41%` better than F4 `-3.43%`), so splitting the `AmiReb40` sleeve into two 25% tranches staggered 20 days apart eliminates single-date luck with zero new parameters. (Alternative for faster 26H2 protection: `dual_smooth`, 2× `Sh 1.26 / IS 8/10 / PRE 10/10 / 26H2 -3.8%`.)
+   - **Permanently Falsified Families (`FAIL` — Do NOT Re-Test!)**:
+     - **Pure-stock overnight shorting (`U009`, 20 variants)**: negative selection alpha `-5% to -16%` vs SPY, overnight gap squeezes up to `+201%`.
+     - **Macro-sector hard caps & Beta caps (`U011`, `U014`)**: `VT20` already cut 6/30 book Beta to `1.20`; hard macro caps halve bull upside & worsen DnCap.
+     - **Profit-ratchet / capped stops (`U007`, `U012`, `U012b`, 9+ variants)**: triggers re-buy tax on parabolic winners (`-21 to -42pp` in 2020); `>= +60%` peak trades have `0%` loss rate.
+     - **Dead-money time-stops & weak-entry floors (`U018`, `U019`, 12 variants)**: flat/red holdings at day 10–20 still average `+3.9% to +7.5%` forward return (`41–46%` rally `>= +10%`); cutting sells local bottoms.
+     - **Market breadth pause & `SPY 200MA` half-cash / dynamic dual-core switching (`U016`, `U022`, 15 variants)**: fixed `50/50` crushes every dynamic switch; `SPY <= MA200` half-cash destroys `F4` (`Sh 1.18 -> 1.06`, `2020 -40pp`, `2022 -9.5%`) by blocking V-bottoms & 2022 bear-market Energy leaders.
+     - **Dynamic single-stock sizing (`U023`, 4 variants)**: `RiskBudget_Cap12` only shrinks cash buffer (`23.6% -> 19.5%`), worsening MDD & 26H2 with `IS 3/10`.
+     - **Swing MA alignment/resonance (`U025`, 6 variants)**: `MA20>MA50>MA200` blocks `35%–66%` of early turnaround winners (`-4 to -7pp` CAGR, `0/10` vs `U17`).
+     - **3rd pure-stock engines (`U021` Down-Day Alpha, `U026` VCP / UpDnVol / Sortino — 12 variants)**: all lose decisively to `U17_AmiReb40`; holding 15–20% cash on `U17` (earning IBKR interest) dominates any weaker 3rd sleeve.
+     - **US large-cap intraday day-trading (`U010` daily Open→Close, `U020` 60m/5m ORB/VWAP/Fade, `U024` 60m/5m MA-Resonance — 22 variants total)**: **0/22 passed 2× cost**; gross edge on 3-year hourly MA resonance is `-0.8 to +1.2bp` (coin flip). Focus 100% on pure-stock swing!
 
 ---
 
