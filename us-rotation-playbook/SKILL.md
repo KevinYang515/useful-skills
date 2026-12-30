@@ -115,16 +115,21 @@ When evaluating a breakout leader (e.g., `TLN`, `PANW`, `FTNT`, `U`, `RBLX`):
 
 ---
 
-## 5. Risk Controls That Actually Work
+## 5. Risk Controls, Structural Exits & Bear-Market Filters (實證升級版)
 
-1. **Individual Trailing Stop (`-12%` from entry peak) is King**:
-   - Slashes 5-year MaxDD on the 50/50 stock dual-engine from `-41.6%` to `-17.1% / -20.9%`, cuts 2022 bear loss to `-12.1%` (beating SPY `-18.2%`), and on ETFs cuts MaxDD to `-31.6%` (beating SPY `-33.7%`).
-   - For high-volatility stocks (`60d vol > 50%`, e.g., `TLN` at `65%`), **reduce position size** and use a slightly wider stop (`~ -15%` or key MA break) so normal noise does not whipsaw you out.
-   - Avoid `close < MA50 for 3 days` as a hard stop — causes excessive whipsaw and drags CAGR.
-2. **Be Careful With Hard `SPY < MA200 -> 0% Equity` Switches**:
-   - Going 0% equity on `SPY < MA200` lost `~5.5%/yr` in 2015–2026 due to V-bottom rebounds (2020, 2023, 2026).
-   - If macro defense is desired, use **Half-Defensive (keep 30% equity)** AND **trend-filter safe havens** (only buy `TLT` or `GLD` if its own `60d return > 0`, otherwise hold Cash — avoiding the 2022 bond crash).
-3. **Pure-Stock Sizing Mindset**: Keep 8–12 stocks across 50% Offensive Leaders + 50% Healthy Pullbacks, **max 2 stocks per group**, fixed rules with no mid-stream tweaking, and let `-12%/-15%` stops naturally raise cash when trends break.
+1. **Exit Rules — Stop Whipsaw vs Bear Protection (10-Phase Next-Day-Open Verified on `GC3`)**:
+   - **Never Use Intraday Tight Stops or Tight Taiwan Exits on US Leaders**: Fixed intraday `-12%/-15%` IB `TRAIL` gets whipsawed far worse than daily-close checks (and even daily-close `-12%/-15%` underperformed No-Stop in 10/10 phases on `GC3`, sacrificing `56%` in 2026!). Similarly, `MA20` (`+8.1%`, 10d hold), `POC60` (`+12.6%`), and Taiwan `L2` max-vol-bar low (`+6.7%`, 9.7d hold) fail badly on US momentum stocks; `120d VOLZONE` (`-23.4%` away) & `VAL60` (`-18.5%` away) are too far and hurt 2022 bear (`-16%/-18%`).
+   - **Top 3 Verified Daily-Close Exit Rules (Check Close → Execute Next-Day Open + Optional `-25%` IB Server Catastrophic Floor)**:
+     - **A. `Chandelier 4.5×ATR20` (Offense King)**: `Close <= ClosePeak - 4.5*ATR20` — adapts automatically to each stock's vibration (calm ~8–9%, volatile ~20–25%). With High-Vol Half-Size + `RankBuffer <= 25`: **12Y `+30.5%`, Sharpe `1.07`, MDD `-34.3%`, Calmar `0.89`, 2022 `-8.4%`, 2026 `+66.8%`** (beats No-Stop on Calmar, MDD & 2022!).
+     - **B. `Profit-Protected Trail (X2b)` + `RankBuffer <= 20` (Lowest-MDD Risk-Adjusted King)**: Give `< +15%` gain `-18%` initial breathing room; once `>= +15%` gain, tighten to `-12%`. Beats `-12%/-15%` in **100% (10/10) of phases** across BOTH IS (`100%`) and OOS (`90%`), delivering **Sharpe `1.08–1.10`, MDD `-27.5%`, 2022 `-6.9%`, 20% lower turnover**.
+     - **C. `VWAP60` 2-Day Fail-to-Reclaim (Volume-Cost Exit)**: Breaking below 60-day volume-weighted average cost (`-10.4%` median distance, `43%` genuine stop trigger) for **2 consecutive closes** delivers `+24.3%` CAGR, MDD `-31.0%`, 2026 `+63.7%` (far better than `-12%/-15%` at identical stop distance!).
+   - **Rank-Buffer Hysteresis (`<= 20–25`)**: Keeping existing holdings on 20-day rebalance as long as they stay inside Top 20–25 slashes turnover ~25%–30% and improves BOTH IS and OOS Sharpe (`1.11 -> 1.16`).
+2. **Gradual Bear-Market Filters (Never Go 0% Cash — Half-Size Preserves V-Bottoms!)**:
+   - **For Core `GC3` (`F2: SPY < MA200 AND MA200 Sloping Down → 50% Half-Size / 5 Slots`)**: Preserves 2020 V-bottom (`+90.2%`) and 2026 (`+66.8%`), while **cutting 2022 sustained bear loss in half (`-8.4% -> -4.3%`, beating SPY `-18.2%` by +13.9%!)** at almost zero CAGR cost (`+30.5% -> +29.5%`, OOS actually higher `+38.3%`).
+   - **For No-6M Vanguard `P4` (`F3: 56-Group Breadth >MA200 <40% OR >MA50 <25% → 50% Half-Size`)**: Rescues `P4`'s 2022 weakness (`-31.3% -> -19.8%`), slashes 12Y MDD from `-42.8%` to **`-29.9%`** (beating SPY!), and boosts Calmar `0.64 -> 0.87` while keeping 2020 `+126.1%` & 2026 `+42.6%`.
+3. **US Day-Trading Reality Check (`Open -> Close`, 775k stock-days)**:
+   - Over 12 years, `SPY` gained `+187.1%` overnight vs only `+52.7%` intraday; chasing prior-day spikes + gap-up loses `-0.48%/trade` (42.7% win). Only **two** intraday setups show positive net edge after 10bps cost: (a) **Strong-trend 3-day selloff + gap-down open** (`1M>+10%, 3d<-5%, Gap<-1%`: `+0.43%/day`, 53.6% win), and (b) **Earnings gap `>= +10%` breakout** (`+0.27%/day`, 53.4% win). Swing trading remains vastly superior in effort-adjusted return.
+4. **Pure-Stock Sizing Mindset**: Always apply **High-Vol Half-Sizing (`vol60 >= 60% -> 5%` vs normal `10%`)** + **full multi-group overlap cap (`<= 2` across ALL groups)**; use `ib_paper.py` (`DUP058909`, port `7497`) for true 2027 forward OOS Paper Trading verification.
 
 ---
 
