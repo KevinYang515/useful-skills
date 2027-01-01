@@ -30,8 +30,13 @@ foreach ($f in $codexSessions) {
                     $pRem  = [math]::Round(100.0 - $pUsed, 1)
                     $sUsed = if ($rl.secondary) { [math]::Round([double]$rl.secondary.used_percent, 1) } else { $null }
                     $sRem  = if ($null -ne $sUsed) { [math]::Round(100.0 - $sUsed, 1) } else { $null }
-                    $pReset = if ($rl.primary.resets_at) { [DateTimeOffset]::FromUnixTimeSeconds([long]$rl.primary.resets_at).ToLocalTime().ToString("yyyy-MM-dd HH:mm") } else { "n/a" }
-                    $sReset = if ($rl.secondary -and $rl.secondary.resets_at) { [DateTimeOffset]::FromUnixTimeSeconds([long]$rl.secondary.resets_at).ToLocalTime().ToString("yyyy-MM-dd HH:mm") } else { "n/a" }
+                    $now = Get-Date
+                    $pResetDt = if ($rl.primary.resets_at) { [DateTimeOffset]::FromUnixTimeSeconds([long]$rl.primary.resets_at).ToLocalTime().DateTime } else { $null }
+                    $sResetDt = if ($rl.secondary -and $rl.secondary.resets_at) { [DateTimeOffset]::FromUnixTimeSeconds([long]$rl.secondary.resets_at).ToLocalTime().DateTime } else { $null }
+                    $pReset = if ($pResetDt) { $pResetDt.ToString("yyyy-MM-dd HH:mm") } else { "n/a" }
+                    $sReset = if ($sResetDt) { $sResetDt.ToString("yyyy-MM-dd HH:mm") } else { "n/a" }
+                    if ($pResetDt -and $pResetDt -lt $now) { $pRem = 100.0; $pReset = "$pReset -> RESET!" }
+                    if ($sResetDt -and $sResetDt -lt $now) { $sRem = 100.0; $sReset = "$sReset -> RESET!" }
                     Write-Host ("Source: {0} (LastWrite: {1})" -f $f.Name, $f.LastWriteTime.ToString("yyyy-MM-dd HH:mm"))
                     Write-Host ("Codex 5-Hour Remaining : {0}% (resets {1})" -f $pRem, $pReset)
                     Write-Host ("Codex Weekly Remaining : {0}% (resets {1})" -f $sRem, $sReset)
