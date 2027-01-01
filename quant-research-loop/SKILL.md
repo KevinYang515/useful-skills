@@ -21,8 +21,8 @@ Before dispatching a parallel batch, run [check_quotas.ps1](./scripts/check_quot
 - **Data-forensics / multi-source local scripts / orchestration & attribution synthesis**: Route to **AGY `self` subagent** (or coordinator).
 - **Hard Concurrency Rules (Windows PowerShell 5.1)**:
   - **At most ONE `codex.cmd` process at a time** (avoid concurrent Codex sandboxes).
-  - **Non-interactive CLI invocation**:
-    - Codex: `codex.cmd exec --dangerously-bypass-approvals-and-sandbox "Read and execute ALL instructions in <prompt_file>."`
+  - **Non-interactive CLI invocation (CRITICAL: always pipe stdin EOF on Windows!)**:
+    - Codex: `Get-Content <prompt_file> -Raw | codex.cmd exec --dangerously-bypass-approvals-and-sandbox -` (NEVER omit piped stdin, or `codex.cmd` hangs waiting for EOF!)
     - Claude: `"" | claude.cmd -p "Read and execute ALL instructions in <prompt_file>." --dangerously-skip-permissions`
   - **Zero-overlap ownership**: Every parallel worker writes ONLY to its own dedicated research script (`<repo>/research/loop<N><track>_<slug>.py`) and dedicated scratch report (`<scratch>/loop<N><track>_<trial_id>_out.txt`). Workers NEVER edit `trials.csv`, `SKILL.md`, or live/paper trading scripts.
   - **Quota conservation**: If any model's 5h remaining < 20% or weekly remaining < 15%, shift heavy tracks to other models and report the quota board transparently.
