@@ -26,21 +26,35 @@ Before dispatching a parallel batch, run [check_quotas.ps1](./scripts/check_quot
     - Claude: `"" | claude.cmd -p "Read and execute ALL instructions in <prompt_file>." --dangerously-skip-permissions`
   - **Zero-overlap ownership**: Every parallel worker writes ONLY to its own dedicated research script (`<repo>/research/loop<N><track>_<slug>.py`) and dedicated scratch report (`<scratch>/loop<N><track>_<trial_id>_out.txt`). Workers NEVER edit `trials.csv`, `SKILL.md`, or live/paper trading scripts.
   - **Quota conservation**: If any model's 5h remaining < 20% or weekly remaining < 15%, shift heavy tracks to other models and report the quota board transparently.
+  - **Hardware Resource & Concurrency Guardrail (CPU/RAM Scheduler — Tuned for 4C/8T 24GB Host)**:
+    - Before launching ANY batch, check live CPU load, free RAM, and active `python.exe` count (**Hard Gate: Free RAM >= 6.0 GB before launching a new heavy wave!**).
+    - **Hard Cap on Concurrent Heavy Backtest Workers**: Run **at most 2 heavy numerical backtest workers simultaneously** (e.g., 1 Codex + 1 Claude, OR 1 Codex + 1 AGY; NEVER 4–6 heavy NumPy jobs at once on a 4-core/8-thread/24GB machine!).
+    - **Hard Cap on Child Multiprocessing**: Inside EVERY worker prompt, explicitly instruct **`max_workers <= 2`** (never `os.cpu_count()`!) AND pin single-thread BLAS (`OPENBLAS_NUM_THREADS=1`, `OMP_NUM_THREADS=1`, `MKL_NUM_THREADS=1`) so total active Python processes stay `<= 6` and RAM stays `< 16 GB` (eliminating thrashing & paging — actually faster wall-clock time!).
+    - When running multi-loop unattended RSI sprints, schedule strictly in **clean sequential waves of 2 workers** (Wave 1 finishes & frees RAM -> Lightweight Panel audits -> Wave 2 launches).
 
 ---
 
 ## Stage 2: Hypothesis Design & Pre-Registration (BEFORE Coding)
 
 1. **Check the graveyard first**: Read `E:\stock\research_registry\trials.csv` (and domain playbooks like `us-rotation-playbook`) to confirm the proposed family has NOT already been falsified. Never re-run a closed dead-end without a structurally new mechanism.
-2. **Design 2–4 orthogonal tracks per loop** (different mechanisms, timeframes, or asset classes — e.g., Track A: intraday structure; Track B: orthogonal cross-sectional alpha; Track C: futures/regime execution) rather than 10 micro-tweaks of one parameter.
+2. **Design 2–3 orthogonal tracks per loop** (different mechanisms, timeframes, or asset classes — e.g., Track A: microstructure order-flow; Track B: cross-sectional residual/portfolio structure; Track C: regime/universe hygiene) rather than 10 micro-tweaks of one parameter.
 3. **Append `PENDING` rows to `E:\stock\research_registry\trials.csv` BEFORE launching workers**, locking in:
    - `trial_id`, `family`, `hypothesis`, `n_variants` (capped, non-overfitted), `split` (strict Train/IS vs Test/OOS, or multi-phase all-day audit), `cost_model` (`1x` realistic + `2x` stress), and **exact Pass/Observe/Fail gates**.
-4. **Mandatory Anti-Trap Specs in every worker prompt**:
-   - **Zero look-ahead**: Signal at close `T` (or bar `t`) -> fill at next bar open / `T+1`; all MAs, volatility, ranks, and cross-market leads strictly lagged.
-   - **Realistic 2x stress cost** (e.g., US equities 20–30 bps RT; MXF futures 6 pts 1x / 11 pts 2x RT).
-   - **Full core metrics**: `Trades`, `WR%`, `Exp`, `AvgW/AvgL`, `Payoff`, `PF`, `Sharpe`, `CAGR` (or `Total Pts`), `MDD`, `Calmar`, `Ex-Top-10` (trades or days), plus `1Y / 3Y / 5Y / Full` windows for daily equity strategies.
-   - **Placebo / Randomization gate**: 100x–200x matched-frequency random direction, random partner, or date-shuffle placebo with exact empirical `p-value`.
-   - **Mandatory Forensic Attribution Dump**: Every worker MUST output trade-level and bucket-level diagnostics (regime/year, Long vs Short, volatility/range quintiles, stop-sweep vs continuation, top winners/losers) so Stage 4 has hard data, not guesswork.
+4. **Mandatory RSI Verification v2 Anti-Trap Specs in every worker prompt**:
+   - **Zero look-ahead + Bit-Exact Engine Parity + Prefix-Truncation Replay**: Signal at close `T` -> fill at `T+1` open; assert `max |NAV diff| == 0.0` vs baseline engine AND physically truncate price/rank panels at `2020-12-31` and assert bit-identical NAV!
+   - **Tri-Lock Anti-Adaptive-Overfit Discipline**:
+     1. *Temporal Lockbox*: Select/discover factor thresholds ONLY on IS (`2015–2021` or `2015–2019`); treat `2022–2026` as read-only verification (NEVER tune thresholds to fit `2026H2`!).
+     2. *Zero-Tuning Cross-Universe Transfer*: Identical frozen parameters MUST transfer across `Full 682`, `Season100` (`>=252d` + `120d med DV >= $100M`), AND `Strict Pre-2015 Mature 360` (`2014` median DV `>= $50M`, zero Jan-2015 boundary leakage!).
+     3. *Real Forward Lockbox*: Live/paper 2027 forward ledger remains untouched/frozen as the ultimate un-cheatable judge.
+   - **Mandatory One-at-a-Time Ablation Bridge**: Whenever `>= 2` knobs change from baseline, MUST print the exact isolated marginal `ΔCAGR / ΔSharpe / ΔMDD / ΔCash%` for EACH individual knob (prevents engine bugs or toxic filters from masking a real breakthrough!).
+   - **Realistic 2x + 3x Stress Cost & Scalar Exposure-Matched Control**: Compare every filter/exit/risk-control variant against a **Constant-Scalar Cash-Matched Baseline** (`c = avg_invested(new)/avg_invested(base)`, ZERO daily leverage distortion!) and report **Daily Spread Sharpe (`new - matched_base`)**.
+   - **Full Core Metrics**: `Trades`, `WR%`, `Exp`, `AvgW/AvgL`, `Payoff`, `PF`, `Sharpe`, `CAGR`, `MDD`, `Calmar`, `Ex-Top-10`, `DSR(N_cum)`, plus `1Y / 3Y / 5Y / Full` windows.
+   - **Matched Conditioned Placebo Gate (100x–200x, `p < 0.05`)**:
+     - *Stock-ranking factors*: **40-day Block-Persistent Random Rank** (avoids daily-reshuffle churn handicap).
+     - *Take-profit / trim rules*: **Winner-Only Matched-Rate Random Trim** (random trims restricted strictly to eligible winning positions!).
+     - *Market / breadth / narrowness filters*: **Duration-Matched Block-Shuffled Regime Placebo** (randomly shifts identical-length risk-off windows to other dates to prove genuine crash timing vs cash-drag!).
+   - **Mandatory Forensic Attribution Dump**: Every worker MUST output trade-level and bucket-level diagnostics (regime/year, MFE/MAE giveback, cross-sleeve stacking, top winners/losers) so Stage 4 has hard data, not guesswork.
+   - **RSI Convergence / Stopping Rule**: Track cumulative `N_cum` in `DSR(N_cum)`. If **2 consecutive orthogonal loops** on the same data modality (e.g. daily OHLCV) fail both cross-universe transfer AND conditioned Placebo (`p < 0.05`), formally declare that modality frontier **SATURATED** and stop milking OHLCV — re-open RSI only when a **genuinely new orthogonal data modality** is added (e.g., earnings/analyst revisions, options IV skew, short interest, insider filings, or 2027 live OOS data).
 
 ---
 
